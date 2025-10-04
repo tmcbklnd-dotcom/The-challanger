@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>The Challanger • Form / Auth / Deposit</title>
+<style>
+/* Styles (same as in the canvas) */
+:root{--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2;--accent:#06b6d4;--glass: rgba(255,255,255,0.04);--radius:14px;--maxw:1000px;font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#071022 0%, #061226 100%);color:#e6eef6;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:var(--maxw); margin:36px auto; padding:20px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700}
+nav a{color:var(--muted); text-decoration:none;margin-left:16px;transition:0.2s}
+nav a.active{color:var(--accent); font-weight:600}
+nav a:hover{color:#06b6d4}
+.card{background:var(--card); border-radius:var(--radius); padding:24px; box-shadow:0 8px 20px rgba(2,6,23,0.7);}
+.hero{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center}
+h1{margin:0 0 10px;font-size:30px}
+p.lead{margin:0;color:var(--muted)}
+.images{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.images img{width:100%;height:160px;object-fit:cover;border-radius:12px;display:block;transition:0.3s}
+.images img:hover{transform:scale(1.03)}
+.cta{margin-top:18px}
+.btn{display:inline-block;padding:12px 18px;border-radius:12px;background:linear-gradient(90deg,var(--accent),#7c3aed);color:#021025;text-decoration:none;font-weight:600;transition:0.2s}
+.btn:hover{opacity:0.9;transform:scale(1.02)}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+form{display:flex;flex-direction:column;gap:10px}
+label{font-size:14px;color:var(--muted)}
+input[type=text], input[type=password], input[type=email], input[type=number]{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:var(--glass);color:inherit;transition:0.2s}
+input:focus{border-color:var(--accent);outline:none;}
+.small{font-size:13px;color:var(--muted)}
+.amounts{display:flex;flex-wrap:wrap; gap:12px}
+.amt{padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);cursor:pointer;border:1px solid rgba(255,255,255,0.03);transition:0.2s}
+.amt.selected{background:linear-gradient(90deg,var(--accent),#7c3aed); color:#021025; font-weight:700; transform:scale(1.05)}
+.summary{margin-top:14px;padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 4px 12px rgba(0,0,0,0.2);}
+#txnID{width:180px}
+footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:20px;margin-top:20px}
+.games-grid a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--muted);transition:0.2s}
+.games-grid img{width:80px;height:80px;object-fit:contain;border-radius:14px;background:#fff;padding:10px;box-shadow:0 4px 10px rgba(0,0,0,0.3);transition:0.3s}
+.games-grid a:hover img{transform:scale(1.1)}
+.games-grid a:hover{color:var(--accent)}
+@media(max-width:880px){.hero{grid-template-columns:1fr}.auth-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">
+<div class="logo">TC</div>
+<div>
+<div style="font-weight:700">The Challanger</div>
+<div style="font-size:12px;color:var(--muted)">Form / Auth / Deposit demo</div>
+</div>
+</div>
+<nav>
+<a href="#home" class="navlink" data-target="home">Home</a>
+<a href="#auth" class="navlink" data-target="auth">Register / Login</a>
+<a href="#deposit" class="navlink" data-target="deposit">Deposit</a>
+<a href="#games" class="navlink" data-target="games">Games</a>
+</nav>
+</header>
+
+<main id="home" class="card section">
+<div class="hero">
+<div>
+<h1>Welcome — easy forms, fast flows</h1>
+<p class="lead">Landing page demo with register/login, deposit, and online games showcase.</p>
+<div class="images">
+<img src="https://images.unsplash.com/photo-1508780709619-79562169bc64?q=80&w=800&auto=format&fit=crop" alt="img1">
+<img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=800&auto=format&fit=crop" alt="img2">
+<img src="https://images.unsplash.com/photo-1496180727794-817822f65950?q=80&w=800&auto=format&fit=crop" alt="img3">
+<img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=800&auto=format&fit=crop" alt="img4">
+</div>
+<div class="cta">
+<a class="btn" href="#auth" id="goAuth">Register / Login</a>
+<a class="btn" href="#deposit" style="margin-left:8px; background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--muted)">Go to Deposit</a>
+</div>
+</div>
+</div>
+</main>
+
+<section id="auth" class="card section" style="margin-top:18px">
+<h2 style="margin-top:0">Register / Login</h2>
+<div class="auth-grid">
+<div>
+<h3 style="margin-bottom:6px">Create account</h3>
+<form id="registerForm">
+<label>Name</label><input type="text" id="regName" required placeholder="Your name">
+<label>Email</label><input type="email" id="regEmail" required placeholder="you@mail.com">
+<label>Phone</label><input type="text" id="regPhone" required placeholder="Your phone number">
+<label>Password</label><input type="password" id="regPass" required placeholder="min 6 char">
+<label>Confirm password</label><input type="password" id="regPass2" required placeholder="confirm">
+<div style="display:flex;gap:8px;margin-top:8px">
+<button class="btn" type="submit">Register</button>
+<div style="align-self:center;color:var(--muted)" id="regMsg"></div>
+</div>
+</form>
+</div>
+<div>
+<h3 style="margin-bottom:6px">Login</h3>
+<form id="loginForm">
+<label>Email</label><input type="email" id="logEmail" required placeholder="you@mail.com">
+<label>Password</label><input type="password" id="logPass" required placeholder="password">
+<div style="display:flex;gap:8px;margin-top:8px">
+<button class="btn" type="submit">Login</button>
+<div style="align-self:center;color:var(--muted)" id="logMsg"></div>
+</div>
+</form>
+<div style="margin-top:12px;color:var(--muted);font-size:13px">Tip: After login you'll be taken to the Deposit section.</div>
+</div>
+</div>
+</section>
+
+<section id="deposit" class="card section" style="margin-top:18px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h2 style="margin:0">Deposit</h2>
+<div id="balanceDisplay" class="small">Balance: ₹0</div>
+</div>
+<p class="small" style="margin-top:8px;color:var(--muted)">Select amount or enter custom. Payment via UPI or scan QR code.</p>
+<div style="margin-top:12px">
+<div class="amounts" id="amountButtons"></div>
+<div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+<input type="number" id="customAmt" placeholder="Custom amount" min="50" step="10" style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:var(--glass);width:180px">
+<button class="btn" id="selectCustom">Select</button>
+</div>
+<div class="summary" id="summary" style="display:none">
+<div>Selected amount: <strong id="selAmt">₹0</strong></div>
+<div style="margin-top:8px"><button class="btn" id="confirmDeposit">Pay via UPI</button>
+<button id="clearSel" style="margin-left:8px;padding:10px 12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)">Clear</button></div>
+<div style="margin-top:12px; padding:10px; background:rgba(255,255,255,0.03); border-radius:10px; display:inline-block;">
+<strong>Scan QR (Desktop/Other):</strong><br><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=9758587766@fam&pn=Sachin" alt="UPI QR" style="border-radius:10px;margin-top:6px">
+</div>
+<div style="margin-top:12px">After payment, enter transaction ID:<br><input type="text" id="txnID" placeholder="Txn ID" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);width:180px"><button class="btn" id="submitTxn" style="margin-left:6px">Submit</button></div>
+<div id="depMsg" style="margin-top:8px;color:var(--muted)"></div>
+</div>
+</div>
+</section>
+
+<section id="games" class="card section" style="margin-top:18px">
+<h2 style="margin-top:0">Popular Games</h2>
+<p class="small">Explore some trending online games</p>
+<div class="games-grid">
+<a href="https://www.pubgmobile.com/" target="_blank"><img src="https://img.icons8.com/color/96/pubg.png" alt="PUBG"><span>PUBG</span></a>
+<a href="https://ff.garena.com/" target="_blank"><img src="https://img.icons8.com/color/96/free-fire.png" alt="Free Fire"><span>Free Fire</span></a>
+<a href="https://ludoking.com/" target="_blank"><img src="https://img.icons8.com/color/96/dice.png" alt="Ludo"><span>Ludo</span></a>
+<a href="https://www.callofduty.com/mobile" target="_blank"><img src="https://img.icons8.com/color/96/call-of-duty.png" alt="COD"><span>COD Mobile</span></a>
+<a href="https://clashroyale.com/" target="_blank"><img src="https://img.icons8.com/color/96/clash-royale.png" alt="Clash Royale"><span>Clash Royale</span></a>
+<a href="https://clashofclans.com/" target="_blank"><img src="https://img.icons8.com/color/96/clash-of-clans.png" alt="Clash of Clans"><span>Clash of Clans</span></a>
+<a href="https://amongusplay.online/" target="_blank"><img src="https://img.icons8.com/color/96/among-us.png" alt="Among Us"><span>Among Us</span></a>
+<a href="https://www.fortnite.com/" target="_blank"><img src="https://img.icons8.com/color/96/fortnite.png" alt="Fortnite"><span>Fortnite</span></a>
+<a href="https://poki.com/en/g/8-ball-pool" target="_blank"><img src="https://img.icons8.com/color/96/billiard-ball.png" alt="8 Ball Pool"><span>8 Ball Pool</span></a>
+<a href="https://poki.com/en/g/subway-surfers" target="_blank"><img src="https://img.icons8.com/color/96/train.png" alt="Subway Surfers"><span>Subway Surfers</span></a>
+</div>
+</section>
+
+<footer>Built for demo • No real auto-verification • User enters txn ID manually</footer>
+</div>
+
+<script>
+// Navigation & core JS
+function setActive(hash){document.querySelectorAll('.navlink').forEach(a=>a.classList.remove('active')); const target=hash?hash.replace('#',''):'home'; const el=document.querySelector('.navlink[data-target="'+target+'']); if(el) el.classList.add('active'); const sec=document.getElementById(target); if(sec) sec.scrollIntoView({behavior:'smooth',block:'start'});}
+window.addEventListener('hashchange',()=>setActive(location.hash)); window.addEventListener('load',()=>{if(!location.hash)location.hash='#home';else setActive(location.hash); renderAmountButtons(); loadBalanceDisplay();});
+
+// Auth storage
+function getUsers(){try{return JSON.parse(localStorage.getItem('demo_users')||'[]')}catch(e){return []}}
+function saveUsers(u){localStorage.setItem('demo_users',JSON.stringify(u))}
+document.getElementById('registerForm').addEventListener('submit',function(e){e.preventDefault(); const name=document.getElementById('regName').value.trim(); const email=document.getElementById('regEmail').value.trim().toLowerCase(); const phone=document.getElementById('regPhone').value.trim(); const p=document.getElementById('regPass').value; const p2=document.getElementById('regPass2').value; const msg=document.getElementById('regMsg'); msg.textContent=''; if(p.length<6){msg.textContent='Password min 6 chars'; return;} if(p!==p2){msg.textContent='Passwords do not match'; return;} const users=getUsers(); if(users.some(u=>u.email===email)){msg.textContent='Email already registered'; return;} users.push({name,email,phone,pass:p,balance:0}); saveUsers(users); msg.style.color='lightgreen'; msg.textContent='Registered! You can now login.'; this.reset();});
+document.getElementById('loginForm').addEventListener('submit',function(e){e.preventDefault(); const email=document.getElementById('logEmail').value.trim().toLowerCase(); const p=document.getElementById('logPass').value; const msg=document.getElementById('logMsg'); msg.textContent=''; const users=getUsers(); const user=users.find(u=>u.email===email && u.pass===p); if(!user){msg.textContent='Invalid credentials'; return;} localStorage.setItem('demo_logged',email); msg.style.color='lightgreen'; msg.textContent='Logged in ✓ Redirecting to Deposit...'; setTimeout(()=>{location.hash='#deposit'; loadBalanceDisplay();},600); this.reset();});
+function getLoggedUser(){return localStorage.getItem('demo_logged')}
+function getUserObj(email){return getUsers().find(u=>u.email===email)}
+function saveUserObj(obj){const arr=getUsers(); const idx=arr.findIndex(u=>u.email===obj.email); if(idx>=0)arr[idx]=obj; else arr.push(obj); saveUsers(arr);}
+
+// Deposit
+const amountContainer=document.getElementById('amountButtons'); let selectedAmount=0; function renderAmountButtons(){amountContainer.innerHTML=''; for(let v=50;v<=500;v+=50){const btn=document.createElement('button'); btn.type='button'; btn.className='amt'; btn.textContent='₹'+v; btn.dataset.value=v; btn.addEventListener('click',()=>selectAmount(v,btn)); amountContainer.appendChild(btn);}}
+function selectAmount(v,el){selectedAmount=v; document.getElementById('selAmt').textContent='₹'+v; document.querySelectorAll('.amt').forEach(x=>x.classList.remove('selected')); if(el) el.classList.add('selected'); document.getElementById('summary').style.display='block'; document.getElementById('depMsg').textContent='';}
+document.getElementById('selectCustom').addEventListener('click',()=>{const v=Number(document.getElementById('customAmt').value); if(!v||v<50){alert('Enter valid amount (min 50)'); return;} document.querySelectorAll('.amt').forEach(x=>x.classList.remove('selected')); selectedAmount=v; document.getElementById('selAmt').textContent='₹'+v; document.getElementById('summary').style.display='block'; document.getElementById('depMsg').textContent='';});
+document.getElementById('clearSel').addEventListener('click',()=>{selectedAmount=0; document.getElementById('summary').style.display='none'; document.getElementById('customAmt').value=''; document.getElementById('depMsg').textContent=''; document.querySelectorAll('.amt').forEach(x=>x.classList.remove('selected'));});
+document.getElementById('confirmDeposit').addEventListener('click',()=>{if(!getLoggedUser()){alert('Please login first'); location.hash='#auth'; return;} if(!selectedAmount||selectedAmount<50){alert('Select valid amount (min 50)'); return;} const upiLink=`upi://pay?pa=9758587766@fam&pn=Sachin&am=${selectedAmount}&cu=INR`; window.location.href=upiLink;});
+document.getElementById('submitTxn').addEventListener('click',()=>{const txn=document.getElementById('txnID').value.trim(); if(!txn){alert('Enter txn ID'); return;} const user=getUserObj(getLoggedUser()); if(!user){alert('User not found'); localStorage.removeItem('demo_logged'); location.hash='#auth'; return;} user.balance=(Number(user.balance)||0)+Number(selectedAmount); saveUserObj(user); document.getElementById('depMsg').textContent='Payment submitted! Balance updated (manual verify).'; document.getElementById('txnID').value=''; selectedAmount=0; document.getElementById('summary').style.display='none'; loadBalanceDisplay();});
+function loadBalanceDisplay(){const email=getLoggedUser(); let bal=0; if(email){const u=getUserObj(email); if(u)bal=u.balance||0;} document.getElementById('balanceDisplay').textContent='Balance: ₹'+bal;}
+document.querySelectorAll('nav a, #goAuth').forEach(a=>a.addEventListener('click',(e)=>{const t=e.currentTarget.getAttribute('href'); if(t&&t.startsWith('#'))setActive(t);})); 
+</script>
+</body>
+</html>
